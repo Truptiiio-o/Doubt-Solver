@@ -1,0 +1,31 @@
+# Environment configuration
+.env
+
+# Output media assets
+screenshot.png
+audio.wav
+*.wav
+*.png
+
+# Compiled binaries & compilation files
+*.exe
+*.o
+*.obj
+
+# Python caches and environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Editor / OS settings
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
