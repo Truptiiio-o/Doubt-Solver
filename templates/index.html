@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doubt Clearing Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/app_logo.png">
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header-id">
+            <div class="logo-area">
+                <div class="logo-glowing-dot"></div>
+                <h1>Doubt.<span>AI</span></h1>
+            </div>
+            <div class="status-badge" id="status-badge-id">
+                <span class="pulse-dot"></span>
+                <span id="status-text">Listening (Ctrl + Shift + H)</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            
+            <!-- Left Panel: Context Display -->
+            <section class="panel context-panel" id="context-panel-id">
+                
+                <!-- Screenshot Card -->
+                <div class="card glass-card" id="screenshot-card-id">
+                    <div class="card-header">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <h3>Captured Screen</h3>
+                    </div>
+                    <div class="screenshot-container">
+                        <img id="screenshot-img" src="/screenshot.png" alt="Latest Screenshot" class="screenshot-preview">
+                        <div class="no-context-overlay" id="no-screenshot-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <p>No screenshot captured yet</p>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary btn-sm" id="btn-fullscreen-id" onclick="openFullscreen()">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"></path>
+                            </svg>
+                            View Fullscreen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audio Card -->
+                <div class="card glass-card" id="audio-card-id">
+                    <div class="card-header">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1v22m7-18v14M5 8v8m14-5v4M5 10v4"></path>
+                        </svg>
+                        <h3>Last 60 Seconds Lecture Audio</h3>
+                    </div>
+                    <div class="audio-container">
+                        <div class="waveform-visualizer" id="waveform-visualizer-id">
+                            <!-- Visualizer bars -->
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <audio id="audio-player" src="/audio.wav" controls></audio>
+                        <div class="no-context-overlay" id="no-audio-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M23 9l-6 6m0-6l6 6"></path>
+                            </svg>
+                            <p>No audio buffered yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Explanation & Chat -->
+            <section class="panel explanation-panel" id="explanation-panel-id">
+                <div class="card glass-card chat-card">
+                    <div class="card-header chat-header">
+                        <div class="tutor-info">
+                            <div class="tutor-avatar">
+                                <span>AI</span>
+                            </div>
+                            <div>
+                                <h3>AI Doubt Tutor</h3>
+                                <p class="sub-text">Gemini 2.5 Flash</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="btn-reset-id" onclick="resetChat()">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67"></path>
+                            </svg>
+                            Reset Doubt
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages List -->
+                    <div class="chat-messages" id="chat-messages-id">
+                        <div class="message assistant welcome-message">
+                            <div class="message-content">
+                                <p>Hello! I am your AI Doubt Tutor. Ready to help you with your lectures.</p>
+                                <div class="welcome-instructions">
+                                    <p>How it works:</p>
+                                    <ol>
+                                        <li>Keep this dashboard running or minimised.</li>
+                                        <li>When studying online and a doubt comes up, press <strong>Ctrl + Shift + H</strong>.</li>
+                                        <li>The background assistant will capture your screen and the last 60 seconds of audio.</li>
+                                        <li>This page will automatically refresh, show the context, and stream a comprehensive explanation of the lecture point!</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Box -->
+                    <form class="chat-input-area" id="chat-input-form" onsubmit="handleSendMessage(event)">
+                        <input type="text" id="chat-input-field" placeholder="Ask a follow-up question about this doubt..." autocomplete="off" disabled>
+                        <button type="submit" class="btn btn-primary btn-round" id="btn-send-id" disabled>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Lightbox for Image Zoom -->
+    <div class="lightbox" id="image-lightbox" onclick="closeFullscreen()">
+        <img id="lightbox-img" src="" alt="Fullscreen view">
+        <div class="lightbox-close">&times;</div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
